@@ -89,6 +89,65 @@ final class CheckInViewModel: ObservableObject {
         }
     }
     
+    var availableProfessionalFactors: [ProfessionalFactor] {
+        switch mood {
+        case .calm:
+            return [
+                .focus,
+                .workLifeBalance,
+                .collaboration,
+                .confidence,
+                .workSatisfaction
+            ]
+
+        case .good:
+            return [
+                .focus,
+                .motivation,
+                .productivity,
+                .progress,
+                .collaboration,
+                .confidence
+            ]
+
+        case .happy:
+            return [
+                .workSatisfaction,
+                .progress,
+                .collaboration,
+                .confidence,
+                .motivation
+            ]
+
+        case .neutral:
+            return [
+                .workload,
+                .focus,
+                .workLifeBalance,
+                .collaboration
+            ]
+
+        case .sad:
+            return [
+                .overwhelmingWorkload,
+                .lowMotivation,
+                .lackOfProgress,
+                .timePressure,
+                .difficultCollaboration,
+                .workLifeBalance
+            ]
+
+        case .angry:
+            return [
+                .difficultCollaboration,
+                .timePressure,
+                .overwhelmingWorkload,
+                .lowMotivation,
+                .lackOfProgress
+            ]
+        }
+    }
+    
     @Published var mood: Mood
     @Published var energyLevel: Int
     @Published var stressLevel: Int

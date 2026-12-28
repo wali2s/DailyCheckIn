@@ -335,7 +335,7 @@ struct CheckInView: View {
                     }
                     
                 case .professional:
-                    ForEach(ProfessionalFactor.allCases) { factor in
+                    ForEach(viewModel.availableProfessionalFactors) { factor in
                         professionalFactorButton(factor)
                     }
                 }
