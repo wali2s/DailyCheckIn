@@ -1597,57 +1597,6 @@ struct DailyCheckInTests {
     }
     
     @Test
-    func loyaltyProgramCalculatesProgressAndRewardState() {
-        let program = LoyaltyProgram(
-            id: "coffee-card",
-            title: "Coffee Card",
-            subtitle: "Collect 7 coffees",
-            iconName: "cup.and.saucer.fill",
-            rewardTitle: "1 coffee on us",
-            requiredPoints: 7,
-            earnedPoints: 5,
-            isActive: true
-        )
-
-        #expect(program.remainingPoints == 2)
-        #expect(program.isRewardReady == false)
-
-        let completedProgram = LoyaltyProgram(
-            id: "coffee-card",
-            title: "Coffee Card",
-            subtitle: "Collect 7 coffees",
-            iconName: "cup.and.saucer.fill",
-            rewardTitle: "1 coffee on us",
-            requiredPoints: 7,
-            earnedPoints: 7,
-            isActive: true
-        )
-
-        #expect(completedProgram.availableRewards == 1)
-        #expect(completedProgram.pointsTowardNextReward == 0)
-        #expect(completedProgram.isRewardReady == true)
-    }
-    
-    @Test
-    func loyaltyProgramKeepsRemainingPointsAfterReward() {
-        let program = LoyaltyProgram(
-            id: "coffee-card",
-            title: "Coffee Card",
-            subtitle: "Collect 7 coffees",
-            iconName: "cup.and.saucer.fill",
-            rewardTitle: "1 coffee on us",
-            requiredPoints: 7,
-            earnedPoints: 9,
-            isActive: true
-        )
-
-        #expect(program.availableRewards == 1)
-        #expect(program.pointsTowardNextReward == 2)
-        #expect(program.remainingPoints == 5)
-        #expect(program.isRewardReady == true)
-    }
-    
-    @Test
     func settingsViewModelRemindsAboutManualExportAfterSevenDays() {
         let suiteName =
             "DailyCheckIn.ManualBackupExportReminderTests"

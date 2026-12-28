@@ -120,24 +120,5 @@ enum AppColors {
         green: 0.34,
         blue: 0.30
     )
-
-    // MARK: - Dein CheckIn Rewards
-
-    static let rewardsEspresso = Color(
-        red: 0.23,
-        green: 0.16,
-        blue: 0.13
-    )
-
-    static let rewardsCaramel = Color(
-        red: 0.78,
-        green: 0.51,
-        blue: 0.32
-    )
-
-    static let rewardsCream = Color(
-        red: 0.99,
-        green: 0.95,
-        blue: 0.91
-    )
+   
 }

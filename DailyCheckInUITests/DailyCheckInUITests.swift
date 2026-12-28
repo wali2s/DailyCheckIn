@@ -179,39 +179,4 @@ final class DailyCheckInUITests: XCTestCase {
                 .waitForExistence(timeout: 3)
         )
     }
-    
-    func testUserCanOpenLoyaltyPrograms() {
-        let app = launchCleanApp()
-
-        app.tabBars.buttons["Settings"].tap()
-
-        let rewardsButton = app.buttons[
-            "openLoyaltyProgramsButton"
-        ]
-
-        XCTAssertTrue(
-            rewardsButton.waitForExistence(timeout: 3)
-        )
-
-        rewardsButton.tap()
-
-        let rewardsView = app.scrollViews[
-            "loyaltyProgramsView"
-        ]
-
-        XCTAssertTrue(
-            rewardsView.waitForExistence(timeout: 3)
-        )
-
-        XCTAssertTrue(
-            app.staticTexts["Coffee Card"]
-                .waitForExistence(timeout: 3)
-        )
-
-        XCTAssertTrue(
-            app.staticTexts["Iced Drinks Card"]
-                .waitForExistence(timeout: 3)
-        )
-    
-    }
 }

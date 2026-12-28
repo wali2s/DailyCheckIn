@@ -27,9 +27,7 @@ struct ContentView: View {
     private var lastAutomaticSafetyBackupTimestamp = 0.0
 
     private let exportService = CheckInExportService()
-    
-    @State private var isShowingRewards = false
-    
+        
     init(
         storageService: CheckInStorageService = UserDefaultsCheckInStorageService()
     ) {
@@ -78,41 +76,7 @@ struct ContentView: View {
         }
     }
     
-    private var rewardsButton: some View {
-        Button {
-            isShowingRewards = true
-        } label: {
-            Image(systemName: "qrcode")
-                .font(.system(size: 25, weight: .semibold))
-                .foregroundStyle(AppColors.rewardsCream)
-                .frame(width: 56, height: 56)
-                .background(AppColors.rewardsEspresso)
-                .clipShape(
-                    RoundedRectangle(
-                        cornerRadius: 16,
-                        style: .continuous
-                    )
-                )
-                .overlay {
-                    RoundedRectangle(
-                        cornerRadius: 16,
-                        style: .continuous
-                    )
-                    .stroke(
-                        AppColors.rewardsCaramel.opacity(0.8),
-                        lineWidth: 1
-                    )
-                }
-                .shadow(
-                    color: Color.black.opacity(0.12),
-                    radius: 10,
-                    x: 0,
-                    y: 5
-                )
-        }
-        .accessibilityIdentifier("openLoyaltyProgramsButton")
-        .accessibilityLabel("Open Dein CheckIn Rewards")
-    }
+   
     
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -188,20 +152,12 @@ struct ContentView: View {
                 }
                 .tag(4)
             }
-
-            rewardsButton
-                .padding(.trailing, AppSpacing.standard)
-                .padding(.bottom, 72)
+            
         }
         .environment(
             \.locale,
             Locale(identifier: appLanguage)
         )
-        .sheet(isPresented: $isShowingRewards) {
-            NavigationStack {
-                LoyaltyProgramsView()
-            }
-        }
         .overlay {
             if appLockViewModel.isEnabled
                 && !appLockViewModel.isUnlocked {
