@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct ActivityPreset: Identifiable, Hashable {
     let id = UUID()
@@ -67,6 +68,8 @@ struct CreateActivityView: View {
     @State private var monthlyStartDate = Date()
     @State private var enableNotification: Bool = false
     @State private var notificationTime: Date = Date()
+    
+    @State private var isShowingNotificationPermissionAlert = false
     
     private let weekdays = [
         (id: 2, label: "Monday"), (id: 3, label: "Tuesday"), (id: 4, label: "Wednesday"),
@@ -135,7 +138,27 @@ struct CreateActivityView: View {
             .onAppear {
                 setupEditStateIfNeeded()
             }
+            .alert("Notifications are disabled", isPresented: $isShowingNotificationPermissionAlert){
+                Button("Open iPhone Settings") {
+                    openNotificationSettings()
+                }
+                
+                Button("Cancel", role: .cancel) {}
+            }message: {
+                Text("Allow notifications in iPhone Settings to receive activity remiders.")
+            }
         }
+    }
+    
+    private func openNotificationSettings() {
+        
+        guard let url = URL(
+            string: UIApplication.openSettingsURLString
+        ) else {
+            return
+        }
+        
+        UIApplication.shared.open(url)
     }
 
     // MARK: - Step 1
@@ -346,7 +369,16 @@ struct CreateActivityView: View {
             }
             .onChange(of: enableNotification) { _, newValue in
                 if newValue {
-                    NotificationManager.shared.requestAuthorization()
+                    NotificationManager.shared.requestAuthorization {
+                        granted in
+
+                        DispatchQueue.main.async {
+                            if !granted {
+                                enableNotification = false
+                                isShowingNotificationPermissionAlert = true
+                            }
+                        }
+                    }
                 }
             }
 

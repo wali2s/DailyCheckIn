@@ -36,6 +36,8 @@ struct SettingsView: View {
     @State private var isShowingDeleteSafetyBackupError = false
     @State private var isShowingDataResetConfirmation = false
 
+    @State private var isShowingNotificationPermissionAlert = false
+
     @State private var importErrorMessage = ""
     @ObservedObject var appLockViewModel: AppLockViewModel
     
@@ -162,6 +164,7 @@ struct SettingsView: View {
         } message: {
             Text(importErrorMessage)
         }
+       
         .confirmationDialog(
             "Reset Check-In & Activity Data",
             isPresented: $isShowingDataResetConfirmation,
@@ -180,6 +183,31 @@ struct SettingsView: View {
                 "All check-ins, activities and activity completions "
                 + "will be deleted. A local safety backup is created first."
             )
+        }
+        .alert(
+            "Notifications are disabled",
+            isPresented: $isShowingNotificationPermissionAlert
+        ) {
+            Button("Open iPhone Settings") {
+                openNotificationSettings()
+            }
+
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(
+                "Allow notifications in iPhone Settings "
+                + "to receive check-in and activity reminders."
+            )
+        }
+        .onAppear {
+            viewModel.refreshNotificationPermissionStatus()
+        }
+        .onChange(of: viewModel.statusMessage) { _, message in
+            if message ==
+                "Notifications are disabled. Open iPhone Settings." {
+
+                isShowingNotificationPermissionAlert = true
+            }
         }
     }
     
@@ -297,10 +325,35 @@ struct SettingsView: View {
                 .font(.caption)
                 .foregroundStyle(AppColors.textSecondary)
                 .padding(.top, 4)
+            if viewModel.notificationsAreDenied {
+                Button {
+                    openNotificationSettings()
+                } label: {
+                    Label(
+                        "Open iPhone Settings",
+                        systemImage: "gear"
+                    )
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(AppColors.primaryAction)
+                }
+                .accessibilityIdentifier(
+                    "openNotificationSettingsButton"
+                )
+            }
         }
         .padding(AppSpacing.standard)
         .background(AppColors.surface)
         .clipShape(RoundedRectangle(cornerRadius: AppCornerRadius.standard))
+    }
+    
+    private func openNotificationSettings(){
+        guard let url = URL(
+            string: UIApplication.openSettingsURLString
+        )else {
+            return
+        }
+        UIApplication.shared.open(url)
     }
     
     private var hasBackupableData: Bool {

@@ -12,30 +12,33 @@ import UserNotifications
 final class NotificationService:
     NSObject,
     UNUserNotificationCenterDelegate {
-    
-    private let notificationCenter: UNUserNotificationCenter
-    
+
+    private let notificationCenter:
+        UNUserNotificationCenter
+
     private let personalReminderIdentifier =
         "personal.checkin.reminder"
-    
+
     private let professionalReminderIdentifier =
         "professional.checkin.reminder"
-    
+
     static let pendingReminderTypeKey =
         "pending_checkin_reminder_type"
-    
+
     init(
         notificationCenter: UNUserNotificationCenter =
             .current()
     ) {
         self.notificationCenter = notificationCenter
-        
+
         super.init()
-        
+
         self.notificationCenter.delegate = self
     }
-    
-    func requestAuthorization() -> AnyPublisher<Bool, Never> {
+
+    func requestAuthorization()
+        -> AnyPublisher<Bool, Never> {
+
         Future { [notificationCenter] promise in
             notificationCenter.requestAuthorization(
                 options: [
@@ -49,7 +52,7 @@ final class NotificationService:
         }
         .eraseToAnyPublisher()
     }
-    
+
     func schedulePersonalReminder(
         hour: Int,
         minute: Int
@@ -57,13 +60,13 @@ final class NotificationService:
         scheduleReminder(
             identifier: personalReminderIdentifier,
             title: "Personal Check-In",
-            body: "Take a activity to reflect on your personal day.",
+            body: "Take a moment to reflect on your personal day.",
             reminderType: "personal",
             hour: hour,
             minute: minute
         )
     }
-    
+
     func scheduleProfessionalReminder(
         hour: Int,
         minute: Int
@@ -77,23 +80,25 @@ final class NotificationService:
             minute: minute
         )
     }
-    
+
     func cancelPersonalReminder() {
-        notificationCenter.removePendingNotificationRequests(
-            withIdentifiers: [
-                personalReminderIdentifier
-            ]
-        )
+        notificationCenter
+            .removePendingNotificationRequests(
+                withIdentifiers: [
+                    personalReminderIdentifier
+                ]
+            )
     }
-    
+
     func cancelProfessionalReminder() {
-        notificationCenter.removePendingNotificationRequests(
-            withIdentifiers: [
-                professionalReminderIdentifier
-            ]
-        )
+        notificationCenter
+            .removePendingNotificationRequests(
+                withIdentifiers: [
+                    professionalReminderIdentifier
+                ]
+            )
     }
-    
+
     private func scheduleReminder(
         identifier: String,
         title: String,
@@ -102,6 +107,7 @@ final class NotificationService:
         hour: Int,
         minute: Int
     ) -> AnyPublisher<Void, Error> {
+
         Future { [notificationCenter] promise in
             let content = UNMutableNotificationContent()
             content.title = title
@@ -110,28 +116,29 @@ final class NotificationService:
             content.userInfo = [
                 "reminderType": reminderType
             ]
-            
+
             var dateComponents = DateComponents()
             dateComponents.hour = hour
             dateComponents.minute = minute
-            
+
             let trigger = UNCalendarNotificationTrigger(
                 dateMatching: dateComponents,
                 repeats: true
             )
-            
+
             let request = UNNotificationRequest(
                 identifier: identifier,
                 content: content,
                 trigger: trigger
             )
-            
-            notificationCenter.removePendingNotificationRequests(
-                withIdentifiers: [
-                    identifier
-                ]
-            )
-            
+
+            notificationCenter
+                .removePendingNotificationRequests(
+                    withIdentifiers: [
+                        identifier
+                    ]
+                )
+
             notificationCenter.add(request) { error in
                 if let error {
                     promise(.failure(error))
@@ -142,7 +149,23 @@ final class NotificationService:
         }
         .eraseToAnyPublisher()
     }
-    
+
+    func notificationPermissionStatus()
+        -> AnyPublisher<UNAuthorizationStatus, Never> {
+
+        Future { [notificationCenter] promise in
+            notificationCenter
+                .getNotificationSettings { settings in
+                    promise(
+                        .success(
+                            settings.authorizationStatus
+                        )
+                    )
+                }
+        }
+        .eraseToAnyPublisher()
+    }
+
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification,
@@ -157,22 +180,7 @@ final class NotificationService:
             .badge
         ])
     }
-    
-    func notificationPermissionStatus()
-        -> AnyPublisher<UNAuthorizationStatus, Never> {
-        
-        Future { [notificationCenter] promise in
-            notificationCenter.getNotificationSettings { settings in
-                promise(
-                    .success(
-                        settings.authorizationStatus
-                    )
-                )
-            }
-        }
-        .eraseToAnyPublisher()
-    }
-    
+
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
@@ -181,24 +189,24 @@ final class NotificationService:
     ) {
         let userInfo =
             response.notification.request.content.userInfo
-        
+
         guard let reminderType =
             userInfo["reminderType"] as? String
         else {
             completionHandler()
             return
         }
-        
+
         UserDefaults.standard.set(
             reminderType,
             forKey: Self.pendingReminderTypeKey
         )
-        
+
         NotificationCenter.default.post(
             name: .checkInReminderSelected,
             object: reminderType
         )
-        
+
         completionHandler()
     }
 }

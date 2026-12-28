@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import UserNotifications
 
 final class SettingsViewModel: ObservableObject {
     
@@ -19,6 +20,7 @@ final class SettingsViewModel: ObservableObject {
     
     @Published private(set) var statusMessage: String = ""
     @Published private(set) var lastManualBackupExportDate: Date?
+    @Published private(set) var notificationAuthorizationStatus: UNAuthorizationStatus = .notDetermined
     
     private let notificationService: NotificationService
     private let userDefaults: UserDefaults
@@ -90,6 +92,21 @@ final class SettingsViewModel: ObservableObject {
             exportTimestamp > 0
             ? Date(timeIntervalSince1970: exportTimestamp)
             : nil
+        refreshNotificationPermissionStatus()
+    }
+    
+    func refreshNotificationPermissionStatus(){
+        notificationService
+            .notificationPermissionStatus()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self]  status in
+                self?.notificationAuthorizationStatus = status
+            }
+            .store(in: &cancellables)
+    }
+    
+    var notificationsAreDenied: Bool {
+        notificationAuthorizationStatus == .denied
     }
     
     func updateDisplayName(
@@ -222,8 +239,14 @@ final class SettingsViewModel: ObservableObject {
             .sink(
                 receiveCompletion: { [weak self] completion in
                     if case .failure = completion {
+                        self?.personalReminderEnabled = false
+                        self?.userDefaults.set(
+                            false,
+                            forKey: self!.personalReminderEnabledKey
+                        )
+                        self?.notificationAuthorizationStatus = .denied
                         self?.statusMessage =
-                            "Could not schedule personal reminder."
+                            "Notifications are disabled. Open iPhone Settings."
                     }
                 },
                 receiveValue: { [weak self] in
@@ -278,8 +301,14 @@ final class SettingsViewModel: ObservableObject {
             .sink(
                 receiveCompletion: { [weak self] completion in
                     if case .failure = completion {
+                        self?.professionalReminderEnabled = false
+                        self?.userDefaults.set(
+                            false,
+                            forKey: self!.professionalReminderEnabledKey
+                        )
+                        self?.notificationAuthorizationStatus = .denied
                         self?.statusMessage =
-                            "Could not schedule professional reminder."
+                            "Notifications are disabled. Open iPhone Settings."
                     }
                 },
                 receiveValue: { [weak self] in
