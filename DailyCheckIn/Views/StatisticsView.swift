@@ -65,7 +65,7 @@ struct StatisticsView: View {
         VStack(spacing: 12) {
             Picker("Space", selection: $viewModel.selectedSpace) {
                 ForEach(JournalSpace.allCases) { space in
-                    Text(space.title).tag(space)
+                    Text(space.localizedTitle).tag(space)
                 }
             }
             .pickerStyle(.segmented)

@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import SwiftUI
 
 class HomeViewModel: ObservableObject {
     
@@ -196,7 +197,7 @@ class HomeViewModel: ObservableObject {
         return Double (completedSpacesToday) / Double(totalSpaces)
     }
     
-    var dailyCompletionMessage: String {
+    var dailyCompletionMessage: LocalizedStringKey {
         let privateCompleted = checkIn(for: .personal) != nil
         let workCompleted = checkIn(for: .professional) != nil
 

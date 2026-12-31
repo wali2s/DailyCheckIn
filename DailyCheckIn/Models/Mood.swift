@@ -37,6 +37,23 @@ enum Mood: String, CaseIterable, Codable, Hashable, Identifiable {
         }
     }
     
+    var localizedTitle: LocalizedStringKey {
+        switch self {
+        case .calm:
+            return "Calm"
+        case .good:
+            return "Good"
+        case .happy:
+            return "Happy"
+        case .neutral:
+            return "Neutral"
+        case .sad:
+            return "Low"
+        case .angry:
+            return "Tense"
+        }
+    }
+    
     var imageName: String {
         switch self {
         case .calm:

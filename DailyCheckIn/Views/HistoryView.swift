@@ -150,8 +150,7 @@ struct HistoryView: View {
                     .tag(nil as JournalSpace?)
                 
                 ForEach(JournalSpace.allCases) { space in
-                    Text(space.title)
-                        .tag(Optional(space))
+                    Text(space.localizedTitle)                        .tag(Optional(space))
                 }
             }
             .pickerStyle(.segmented)

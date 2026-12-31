@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 
 enum JournalSpace: String, CaseIterable, Codable, Identifiable, Hashable {
     case personal
@@ -23,6 +24,33 @@ enum JournalSpace: String, CaseIterable, Codable, Identifiable, Hashable {
         switch self {
         case .personal : return "Your personal daily life"
         case .professional: return "Your professional life"
+        }
+    }
+    
+    var localizedTitle: LocalizedStringKey {
+        switch self {
+        case .personal:
+            return "Private"
+        case .professional:
+            return "Work"
+        }
+    }
+
+    var localizedSubtitle: LocalizedStringKey {
+        switch self {
+        case .personal:
+            return "Your personal daily life"
+        case .professional:
+            return "Your professional life"
+        }
+    }
+
+    var localizedReflectionPrompt: LocalizedStringKey {
+        switch self {
+        case .personal:
+            return "What gave you energy today?"
+        case .professional:
+            return "What was your biggest progress today?"
         }
     }
     

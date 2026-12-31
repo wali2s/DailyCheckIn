@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3E6C019330E6BD230029E94A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3E6C019230E6BD0F0029E94A /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		3E8F4DCF302A5FA500B72324 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,14 +28,28 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		3E6C019230E6BD0F0029E94A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		3E8F4DC1302A5FA400B72324 /* DailyCheckIn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DailyCheckIn.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3E8F4DCE302A5FA500B72324 /* DailyCheckInTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DailyCheckInTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3E8F4DD8302A5FA500B72324 /* DailyCheckInUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DailyCheckInUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		3E6C019530E6C1930029E94A /* Exceptions for "DailyCheckIn" folder in "DailyCheckIn" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 3E8F4DC0302A5FA400B72324 /* DailyCheckIn */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		3E8F4DC3302A5FA400B72324 /* DailyCheckIn */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3E6C019530E6C1930029E94A /* Exceptions for "DailyCheckIn" folder in "DailyCheckIn" target */,
+			);
 			path = DailyCheckIn;
 			sourceTree = "<group>";
 		};
@@ -75,6 +93,7 @@
 		3E8F4DB8302A5FA400B72324 = {
 			isa = PBXGroup;
 			children = (
+				3E6C019230E6BD0F0029E94A /* PrivacyInfo.xcprivacy */,
 				3E8F4DC3302A5FA400B72324 /* DailyCheckIn */,
 				3E8F4DD1302A5FA500B72324 /* DailyCheckInTests */,
 				3E8F4DDB302A5FA500B72324 /* DailyCheckInUITests */,
@@ -193,6 +212,7 @@
 				en,
 				Base,
 				de,
+				es,
 			);
 			mainGroup = 3E8F4DB8302A5FA400B72324;
 			minimizedProjectReferenceProxies = 1;
@@ -213,6 +233,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3E6C019330E6BD230029E94A /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -403,6 +424,8 @@
 				DEVELOPMENT_TEAM = VTP85V4Z2V;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DailyCheckIn/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DailyCheckIn;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -435,6 +458,8 @@
 				DEVELOPMENT_TEAM = VTP85V4Z2V;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DailyCheckIn/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DailyCheckIn;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

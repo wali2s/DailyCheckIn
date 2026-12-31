@@ -285,9 +285,7 @@ struct SettingsView: View {
             Picker("Language", selection: $appLanguage) {
                 Text("English").tag("en")
                 Text("Deutsch").tag("de")
-                Text("Türkçe").tag("tr")
                 Text("Español").tag("es")
-                Text("العربية").tag("ar")
             }
             .pickerStyle(.navigationLink)
         }

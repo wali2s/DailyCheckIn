@@ -615,11 +615,11 @@ private struct SpaceCarouselCard: View {
             .frame(width: 240, height: 205)
 
             VStack(spacing: 5) {
-                Text(space.title)
+                Text(space.localizedTitle)
                     .font(.system(size: 23, weight: .bold, design: .rounded))
                     .foregroundStyle(AppColors.textPrimary)
 
-                Text(space.subtitle)
+                Text(space.localizedSubtitle)
                     .font(.subheadline)
                     .foregroundStyle(AppColors.textSecondary)
                     .multilineTextAlignment(.center)

@@ -255,7 +255,7 @@ struct CheckInView: View {
             }
             .frame(width: 260, height: 250)
 
-            Text(mood.title)
+            Text(mood.localizedTitle)
                 .font(.system(size: 22, weight: .semibold, design: .rounded))
                 .foregroundStyle(mood.titleColor)
                 .opacity(isSelected ? 1.0 : 0.72)
@@ -700,7 +700,7 @@ struct CheckInView: View {
         )
     }
     
-    private var reflectionPrompt: String {
+    private var reflectionPrompt: LocalizedStringKey {
         switch viewModel.space {
         case .personal:
             switch viewModel.mood {
@@ -858,7 +858,7 @@ struct CheckInView: View {
                         )
                     )
                 
-                Text(mood.title)
+                Text(mood.localizedTitle)
                     .font(.subheadline)
                     .fontWeight(
                         isSelected
